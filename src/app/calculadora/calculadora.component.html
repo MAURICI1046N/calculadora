@@ -1,0 +1,16 @@
+<section class="calculadora">
+  <h1>Calculadora</h1>
+
+  <div class="pantalla" [class.error]="error()">
+    <div class="expresion">{{ expresion() || '&nbsp;' }}</div>
+    <div class="valor">{{ pantalla() }}</div>
+  </div>
+
+  <div class="teclado">
+    @for (t of teclas; track t.valor) {
+      <button type="button" [class]="t.tipo" (click)="pulsar(t)">
+        {{ t.valor === '-' ? '−' : t.valor }}
+      </button>
+    }
+  </div>
+</section>
